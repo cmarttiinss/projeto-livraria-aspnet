@@ -12,6 +12,11 @@
         <a asp-controller="Livro" asp-action="Cadastrar" class="btn btn-primary">Cadastrar Livros</a>
     </div>
 
+    @if (TempData["MensagemErro"] is string erro)
+    {
+        <div class="alert alert-danger" role="alert">@erro</div>
+    }
+
     @if (!Model.Any())
     {
         <div class="alert alert-info" role="status">Nenhum livro cadastrado.</div>

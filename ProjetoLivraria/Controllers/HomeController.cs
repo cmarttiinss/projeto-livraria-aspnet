@@ -8,6 +8,7 @@ namespace ProjetoLivraria.Controllers
     {
         public IActionResult Index()
         {
+            ViewBag.NomeUsuario = User.Identity?.IsAuthenticated == true ? User.Identity.Name : null;
             return View();
         }
 

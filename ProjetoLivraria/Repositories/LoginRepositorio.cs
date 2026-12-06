@@ -19,7 +19,7 @@ namespace ProjetoLivraria.Repositories
             conexao.Open();
 
             const string sql = @"SELECT id, nome, email, senhahash
-                                 FROM login
+                                 FROM tb_login
                                  WHERE email = @Email
                                  LIMIT 1";
 
@@ -42,7 +42,7 @@ namespace ProjetoLivraria.Repositories
             using var conexao = new MySqlConnection(_conexao);
             conexao.Open();
 
-            const string sql = @"INSERT INTO login (nome, email, senhahash)
+            const string sql = @"INSERT INTO tb_login (nome, email, senhahash)
                                  VALUES (@Nome, @Email, @SenhaHash)";
             using var comando = new MySqlCommand(sql, conexao);
             comando.Parameters.AddWithValue("@Nome", usuario.Nome);

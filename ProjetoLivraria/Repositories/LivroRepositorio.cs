@@ -9,7 +9,8 @@ namespace ProjetoLivraria.Repositories
 
         public LivroRepository(IConfiguration configuration)
         {
-            _conexao = configuration.GetConnectionString("DefaultConnection");
+            _conexao = configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException("Configure a conexão MySQL DefaultConnection.");
         }
 
         // Cadastrando os Livros da Livraria
@@ -19,7 +20,7 @@ namespace ProjetoLivraria.Repositories
             {
                 conexao.Open();
 
-                string sql = @"INSERT INTO livro
+                string sql = @"INSERT INTO tb_livro
                                (isbn, nome, descricao, valor)
                                VALUES
                                (@Isbn, @Nome, @Descricao, @Valor)";
@@ -29,7 +30,7 @@ namespace ProjetoLivraria.Repositories
                     comando.Parameters.AddWithValue("@Isbn", livro.Isbn);
                     comando.Parameters.AddWithValue("@Nome", livro.Nome);
                     comando.Parameters.AddWithValue("@Descricao",
-                        (object)livro.Descricao ?? DBNull.Value);
+                        (object?)livro.Descricao ?? DBNull.Value);
                     comando.Parameters.AddWithValue("@Valor", livro.Valor);
 
                     comando.ExecuteNonQuery();
@@ -47,7 +48,7 @@ namespace ProjetoLivraria.Repositories
                 conexao.Open();
 
                 string sql = @"SELECT id, isbn, nome, descricao, valor
-                               FROM livro";
+                               FROM tb_livro";
 
                 using (MySqlCommand comando = new MySqlCommand(sql, conexao))
                 {
@@ -83,7 +84,7 @@ namespace ProjetoLivraria.Repositories
                 conexao.Open();
 
                 string sql = @"SELECT COUNT(*)
-                               FROM livro
+                               FROM tb_livro
                                WHERE isbn = @Isbn";
 
                 using (MySqlCommand comando = new MySqlCommand(sql, conexao))

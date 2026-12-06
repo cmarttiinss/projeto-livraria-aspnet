@@ -46,6 +46,11 @@ namespace ProjetoLivraria.Controllers
                 ModelState.AddModelError(nameof(livro.Isbn), "Este ISBN já está cadastrado");
                 return View(livro);
             }
+            catch (MySqlException)
+            {
+                ModelState.AddModelError(string.Empty, "Não foi possível salvar o livro. Verifique a conexão com o banco e tente novamente.");
+                return View(livro);
+            }
 
             TempData["MensagemSucesso"] = "Livro cadastrado com sucesso!";
             return RedirectToAction(nameof(Cadastrar));
@@ -54,7 +59,15 @@ namespace ProjetoLivraria.Controllers
         [HttpGet]
         public IActionResult Listar()
         {
-            return View(_livroRepository.Listar());
+            try
+            {
+                return View(_livroRepository.Listar());
+            }
+            catch (MySqlException)
+            {
+                TempData["MensagemErro"] = "Não foi possível carregar os livros. Verifique a conexão com o banco.";
+                return View(new List<LivroModel>());
+            }
         }
     }
 }

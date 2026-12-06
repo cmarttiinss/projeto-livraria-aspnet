@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc;
 using MySql.Data.MySqlClient;
 using ProjetoLivraria.Models;
 using ProjetoLivraria.Repositories;
@@ -86,7 +85,7 @@ namespace ProjetoLivraria.Controllers
         // Receber os dados do formulário
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Login(LoginModel model)
+        public async Task<IActionResult> Login(LoginViewModel model)
         {
             // Verificar os campos obrigatórios
             if (!ModelState.IsValid)
